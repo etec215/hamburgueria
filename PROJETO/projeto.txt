@@ -1,0 +1,23 @@
+// C++ code
+//
+void setup()
+{
+  pinMode(LED, OUTPUT);
+}
+
+void loop(LED VERDE, 5V)
+void loop(LED VERMELHO, 5V)
+void loop(SENSOR DE TEMPERATURA, GND)
+{
+  digitalWrite(LED VERMELHO, HIGH);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(LED VERDE, LOW);
+  delay(1000); // Wait for 1000 millisecond(s)
+    digitalWrite(SENSOR_TEMPERATURA, HIGH);
+  delay(1000); // Wait for 2000 millisecond(s)
+  {
+  pinMode(LED_BUILTIN, OUTPUT); // Configura a porta do LED (porta 13) como saída
+}
+
+  
+}

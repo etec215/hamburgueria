@@ -1,0 +1,121 @@
+Markdown (colar e inserir os dados no VS-Code)
+
+
+# Documento de Projeto: [Simulação de gás]
+
+**Equipe:**
+* [Nome do Integrante 1] - [Responsabilidade Principal, ex: Gerente de Projeto/Documentação]
+* [Nome do Integrante 2] - [Responsabilidade Principal, ex: Desenvolvedor de Software]
+* [Nome do Integrante 3] - [Responsabilidade Principal, ex: Engenheiro de Hardware/Montagem]
+* [Nome do Integrante 4] - [Responsabilidade Principal, ex: Pesquisador/Testes]
+* [Nome do Integrante 5] - [Responsabilidade Principal, ex: Designer/Apresentador]
+
+**Data:** [DD/MM/AAAA]
+**Versão:** 1.0
+
+---
+
+### 1. Resumo do Projeto
+*(Descreva em 2-3 parágrafos o que é o projeto, o que ele faz, qual problema resolve ou qual conceito científico demonstra. Esta é a introdução para quem lê o documento.)*
+ função de verificar a presença de gás inflamável e/ou fumaça no local onde estiver instalado, alertando o sistema microcontrolador (por exemplo, o Arduino) do ocorrido
+ Para funcionamento trabalha com tensão DC de 5V, possuindo duas saídas de sinal (uma analógica e uma digital TTL).
+
+Diante do alerta, o Arduino tomará as providências para as quais estiver programado, seja enviando sinais sonoros e/ou luminosos. Se instalado para atuar junto a uma válvula solenóide, é possível cessar a alimentação de gás da residência acabando com o vazamento e afastando o perigo.
+
+### 2. Objetivos
+*(Liste de forma clara e concisa o que se espera alcançar com este projeto.)*
+* **Objetivo Principal:** [Ex: Desenvolver um sistema automatizado de baixo custo para monitorar a qualidade do solo de pequenas hortas.]
+* **Objetivos Secundários:**
+    * [Ex:.função de verificar a presença de gás inflável no local onde é instalado..]
+    * [Ex: Exibir os dados de umidade e temperatura em um display LCD.]
+    * [Ex: Aplicar conceitos de eletrônica digital e programação em C++ para Arduino.]
+    * [Ex: Criar uma solução com bom acabamento para apresentação em feira técnica.]
+
+### 3. Justificativa e Relevância
+*(Explique a importância do projeto. Por que ele é relevante para a comunidade? Qual o impacto esperado? Se for um projeto conceitual, explique por que é uma forma interessante de demonstrar o princípio de física/química escolhido.)*
+O Sensor de Gás Arduino MQ-2 é um dispositivo de grande utilidade, principalmente para sua segurança e a da sua casa. É um dispositivo de interface simples, mas que o deixa ainda mais prático de usar. Seu design é compacto, o que facilita sua utilização perto de fontes de gás ou fumaça, sem interferir na estética do seu ambiente.
+
+### 4. Descrição Técnica
+* **Funcionamento:**
+    *(Descreva passo a passo como o projeto funciona, do ponto de vista do usuário e do sistema.)*
+     o Arduino tomará as providências para as quais estiver programado, seja enviando sinais sonoros e/ou luminosos. Se instalado para atuar junto a uma válvula solenóide, é possível cessar a alimentação de gás da residência acabando com o vazamento e afastando o perigo.
+
+* **Diagrama de Blocos:**
+    *(Insira uma imagem de um diagrama de blocos simples, mostrando a relação entre sensores, o microcontrolador e os atuadores.)*
+    ![alt text](image.png)
+
+* **Esquema Elétrico:**
+    *(Insira uma imagem do esquema elétrico do circuito, desenhado em ferramentas como Fritzing ou Tinkercad.)*
+     
+ 
+  /* Código Fonte */
+ 
+int pinSensor = A0; //Pino Sensor
+int Rele = 3; //Pino Relé
+int buzzer = 2; //Pino Buzzer
+int var = 0;
+int ValDesarm = 30; //Variável para selecionar a quantidade de Gás/Fumaça detectada
+int valor = 0;
+ 
+void setup()
+{
+ Serial.begin(9600); //Inicia porta Serial em 9600 baud
+ pinMode(Rele, OUTPUT);
+ pinMode(buzzer, OUTPUT);
+ Serial.println("www.usinainfo.com.br");
+}
+ 
+void loop()
+{
+ valor = analogRead(pinSensor); //Faz a leitura da entrada do sensor
+ valor = map(valor, 0, 1023, 0, 100); //Faz a conversão da variável para porcentagem
+ Serial.println(valor); //Escreve o valor na porta Serial
+ if (valor>=ValDesarm){ //Condição, se valor continuar maior que ValDesarm faça:
+ digitalWrite(Rele, HIGH); //Liga relé para solenóide
+ digitalWrite(buzzer, HIGH); //Dispara alarme de vazamento ou possível incêndio
+ Serial.println("Alarme disparado!!!"); //Apresenta mensagem na porta serial
+ delay(1000); //Tempo de disparo do alarme
+ digitalWrite(buzzer, LOW); //Desliga o alarme
+ delay(2000); //Aguarda
+ }else{
+ digitalWrite(Rele, LOW); //Caso contrário permaneça com o relé desligado
+ }
+ delay(1000);
+}
+
+### 5. Lista de Materiais e Orçamento
+*(Incorpore a sua planilha eletrônica aqui ou anexe-a. A tabela deve ser clara e mostrar o custo total estimado do projeto.)*
+
+| Componente | Quantidade | Preço Unitário Estimado | Custo Total Estimado |
+| :--- | :---: | :---: | :---: |
+| ESP32 | 1 | R$ 45,00 | R$ 45,00 |
+| Sensor de Umidade do Solo | 1 | R$ 8,00 | R$ 8,00 |
+| Display LCD 16x2 com I2C | 1 | R$ 20,00 | R$ 20,00 |
+| ... | ... | ... | ... |
+| **TOTAL** | | | **R$ XX,XX** |
+Sensor de Gás Inflamável e Fumaça MQ-2   R$ 26,42
+Arduino UNO R3                          R$ 36,90
+Módulo Relé 1 Canal 5V com Optoacoplador R$ 29,75
+Buzzer 5V                                R$ 24,99   
+
+
+### 6. Cronograma
+*(Defina as principais etapas do projeto e os prazos para cada uma. Atribua responsáveis por cada etapa.)*
+
+| Etapa | Responsáveis | Início Previsto | Fim Previsto | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Fase 1: Pesquisa e Ideação | Todos | DD/MM | DD/MM | [ ] Concluído |
+| Fase 2: Documentação e Orçamento | Integrante 1, 4 | DD/MM | DD/MM | [ ] Em Andamento|
+| Fase 3: Aquisição de Material | Integrante 3 | DD/MM | DD/MM | [ ] A Fazer |
+| Fase 4: Montagem do Protótipo | Integrante 3, 2 | DD/MM | DD/MM | [ ] A Fazer |
+| ... | ... | ... | ... | ... |
+
+
+### 7. Riscos e Mitigação
+*(Pense no que pode dar errado e como vocês podem se preparar para isso.)*
+* **Risco:** O componente principal queima durante os testes.
+    * **Mitigação:** Comprar um componente reserva se o orçamento permitir. Ter cuidado extra com a voltagem e as conexões elétricas.
+* **Risco:** Atraso na entrega dos componentes comprados online.
+    * **Mitigação:** Comprar com antecedência e ter um "Plano B" com fornecedores locais, mesmo que um pouco mais caros.
+
+---

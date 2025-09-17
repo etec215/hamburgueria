@@ -21,7 +21,7 @@
 .item{
     width: 20%;
     height: 10rem;
-    background-color: blanchedalmond;
+    background-color: rgb(211, 250, 15);
     margin-right: 10px;
     padding: 5px;
 
@@ -34,6 +34,56 @@ h1{
     margin: 2opx;
     text-align: center;
 
+}
+
+#container-principal{
+    height: 500px;
+    width: 80%;
+    margin: 50px auto;
+}
+
+p{
+    margin-bottom: 50px;
+    font-size: center;
+    
+}
+
+h2{
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+
+HEADER{
+    background-color: antiquewhite;
+    color: coral;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.nav-superior{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 5rem;
+    background-color: black;
+}
+
+a{
+    text-decoration: none;
+    color: orange;
+}
+
+a:hover{
+    color: #fff;
+}
+
+#card-container{
+    width: 100%;
+    max-width: 500px;
+    padding: 50px;
+    background-color: black;
+    margin: 10px auto;
 }
 
 
